@@ -215,6 +215,12 @@ class element extends base_element implements
         }
 
         $context = element_helper::get_context($this->get_id());
-        return format_string($value, true, ['context' => $context]);
+
+        if (!is_string($value)) {
+            $value = '';
+        }
+
+        return $value;
+        //return format_string($value, true, ['context' => $context]);
     }
 }
